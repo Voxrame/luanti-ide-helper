@@ -29,6 +29,3 @@ function core.sound_stop(handle) end
 ---   Fading to zero will delete the sound.
 ---
 function core.sound_fade(handle, step, gain) end
-
---- @class job
-local job = {}

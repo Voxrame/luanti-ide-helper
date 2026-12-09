@@ -88,8 +88,8 @@ function ObjectRef:get_hp() end
 ---  * See reason in `register_on_player_hpchange`
 ---  * Is limited to the range of 0 ... 65535 (2^16 - 1)
 ---  * For players: HP are also limited by `hp_max` specified in object properties
---- @param hp     number
---- @param reason PlayerHPChangeReason
+--- @param hp      number
+--- @param reason? PlayerHPChangeReason
 function ObjectRef:set_hp(hp, reason) end
 
 --- Returns an `InvRef` for players, otherwise returns `nil`
@@ -109,9 +109,14 @@ function ObjectRef:get_wield_index() end
 function ObjectRef:get_wielded_item() end
 
 --- Replaces the wielded item, returns `true` if successful.
---- @param item ItemStack
+--- * For players, replaces the item in the wielded inventory slot and sends inventory update.
+--- * For Lua entities, always does nothing and returns `false` (entities have no inventory).
+--- * Calling `set_wielded_item('')` or `set_wielded_item(nil)` clears the wielded item.
+---
+--- @param item?      ItemStack|ItemStackString|ItemStackTable
+--- @param skip_anim? boolean @[optional] If true, the wielded item change animation is skipped. Default: `false`
 --- @return boolean
-function ObjectRef:set_wielded_item(item) end
+function ObjectRef:set_wielded_item(item, skip_anim) end
 
 --- Returns a table with all of the object's armor group ratings
 ---
@@ -301,7 +306,7 @@ function ObjectRef:is_player() end
 ---    bgcolor = {a=0..255, r=0..255, g=0..255, b=0..255},
 --- }
 --- ```
---- @return {text:string, color:colorSpec, bgcolor:ColorSpec}
+--- @return {text:string, color:ColorSpec, bgcolor:ColorSpec}
 function ObjectRef:get_nametag_attributes() end
 
 --- Sets the attributes of the nametag of an object.

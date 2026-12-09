@@ -6,10 +6,10 @@
 ItemStack = {}
 
 --- @class ItemStackTable: table
---- @field name     string
---- @field count    number
---- @field wear     number
---- @field metadata string
+--- @field name      string
+--- @field count?    number
+--- @field wear?     number
+--- @field metadata? string
 
 --- @alias ItemStackString string
 
@@ -90,9 +90,9 @@ function ItemStack:is_known() end
 --- @return boolean
 function ItemStack:item_fits(item) end
 
---- Copy (don't remove) up to n items from this stack; returns copied ItemStack; if n is omitted, n=1 is used
---- @param count number
---- @return ItemStack
+--- Copy (don't remove) up to n items from this stack.
+--- @param count? number @[optional] count of items to peek. Default: `1`
+--- @return ItemStack @copied ItemStack
 function ItemStack:peek_item(count) end
 
 --- Replace the contents of this stack (item can also be an itemstring or table)
@@ -110,5 +110,5 @@ function ItemStack:take_item(count) end
 function ItemStack:to_string() end
 
 --- Returns the stack in Lua table form or `nil` if empty.
---- @return table|nil
+--- @return ItemStackTable|nil
 function ItemStack:to_table() end
