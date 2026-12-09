@@ -1,6 +1,13 @@
 --- @meta
 
 
+--- @class NodeMetaTable: MetaDataTable
+--- @field inventory table<string, ItemStack[]> # Map of inventory list names to arrays of `ItemStack`s (`{ [listname] = { ItemStack, ... } }`).
+
+--- @class NodeMetaTableInput: MetaDataTable
+--- @field inventory? table<string, (ItemStack|ItemStackString|ItemStackTable)[]> # Map of inventory list names to arrays of items.
+
+
 --- Node metadata: reference extra data and functionality stored in a node.
 --- Can be obtained via `core.get_meta(pos)`.
 ---

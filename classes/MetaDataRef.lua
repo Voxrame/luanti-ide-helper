@@ -1,6 +1,10 @@
 --- @meta
 
 
+--- @class MetaDataTable
+--- @field fields table<string, string> # Key-value storage of metadata strings (`{ [key] = value }`).
+
+
 --- Base class used by [`StorageRef`], [`NodeMetaRef`], [`ItemStackMetaRef`],
 --- and [`PlayerMetaRef`].
 ---
@@ -48,7 +52,7 @@ function MetaDataRef:set_float(key, value) end
 function MetaDataRef:get_float(key) end
 
 --- Returns a list of all keys in the metadata.
---- @return table
+--- @return string[]
 function MetaDataRef:get_keys() end
 
 --- returns `nil` or a table with keys:
