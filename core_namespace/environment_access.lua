@@ -136,22 +136,21 @@ function core.get_meta(pos) end
 --- @return NodeTimerRef
 function core.get_node_timer(pos) end
 
---- Spawn Lua-defined entity at
----   position.
+--- Spawn Lua-defined entity at position.
 --- * Returns `ObjectRef`, or `nil` if failed
 ---
 --- `staticdata` [Optional] no info
 --- @param pos        Position
 --- @param name       string
 --- @param staticdata string?
---- @return ObjectRef|Entity|nil
+--- @return Entity?
 function core.add_entity(pos, name, staticdata) end
 
 --- Spawn item
 --- * Returns `ObjectRef`, or `nil` if failed
 ---
 --- @param pos   Position
---- @return ObjectRef|nil
+--- @return Entity?
 function core.add_item(pos, item) end
 
 --- Get an `ObjectRef` to a player
@@ -221,7 +220,8 @@ function core.find_node_near(pos, radius, node_names, search_in_center) end
 --- @param node_names table|string e.g. `{"ignore", "group:tree"}` or `"default:dirt"`
 --- @param grouped    boolean?     [optional] If true the return value is a table indexed by node name which contains lists of positions. (default: `false`).
 ---
---- @return (table<string,Position[]>|Position[]), (nil|table<string,number>)
+--- @return MapVector[] positions, table<string, integer> counts
+--- @overload fun(pos1: MapPosition, pos2: MapPosition, node_names: string|string[], grouped: true): table<string, MapVector[]>
 function core.find_nodes_in_area(pos1, pos2, node_names, grouped) end
 
 --- Returns a
