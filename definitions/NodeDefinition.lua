@@ -526,7 +526,7 @@ local NodeDefinition = {
 	--- over and over again every liquid update interval.
 	--- Default: nil
 	--- Warning: making a liquid node 'floodable' will cause problems.
-	--- @type fun(pos:MapVector, old_node, new_node)?
+	--- @type (fun(pos:MapVector, old_node, new_node):boolean?)?
 	on_flood                      = nil,
 
 
@@ -543,23 +543,34 @@ local NodeDefinition = {
 	preserve_metadata             = nil,
 
 	--- Called after constructing node when node was placed using
-	--- core.item_place_node / core.place_node.
-	--- If return true no item is taken from itemstack.
-	--- `placer` may be any valid ObjectRef or nil.
-	--- default: nil
-	--- @type (fun(pos:MapVector, placer:Player|ObjectRef|nil, itemstack:ItemStack, pointed_thing:pointed_thing):true?)?
+	--- `core.item_place_node` / `core.place_node`.
+	---
+	--- Return value controls what happens to `itemstack`:
+	--- * `true`: no item is taken from `itemstack`.
+	--- * `false` or `nil`: default behavior (1 item is taken from `itemstack` unless in creative mode).
+	--- * `ItemStack` (or itemstring / item table): replaces the remaining `itemstack` returned by `core.item_place_node`.
+	---
+	--- `placer` may be any valid `ObjectRef` or `nil` (e.g. when placed via `core.place_node`).
+	--- `pointed_thing` is `{type = "nothing"}` if placed via `core.place_node`.
+	---
+	--- default: `nil`
+	--- @type (fun(pos:MapVector, placer:Player|Entity|ObjectRef|nil, itemstack:ItemStack, pointed_thing:pointed_thing):(boolean|ItemStack|ItemStackString|ItemStackTable)?)?
 	after_place_node              = nil,
 
-	--- oldmetadata is in table format.
 	--- Called after destructing node when node was dug using
-	--- core.node_dig / core.dig_node.
-	--- default: nil
-	--- @type fun(pos:Player, oldnode, oldmetadata, digger:Player|ObjectRef|nil)?
+	--- `core.node_dig` / `core.dig_node`.
+	---
+	--- * `oldmetadata` is in table format (as returned by `NodeMetaRef:to_table()`).
+	--- * `digger` may be any valid `ObjectRef` or `nil` (e.g. when dug via `core.dig_node`).
+	---
+	--- default: `nil`
+	--- @see NodeMetaRef.to_table
+	--- @type fun(pos: MapVector, oldnode: NodeTable, oldmetadata: NodeMetaTable, digger: Player|Entity|ObjectRef|nil)?
 	after_dig_node                = nil,
 
 	--- Returns true if node can be dug, or false if not.
 	--- default: nil
-	--- @type fun(pos:MapVector, player:Player|ObjectRef|nil)?
+	--- @type (fun(pos:MapVector, player:Player|ObjectRef|nil):boolean)?
 	can_dig                       = nil,
 
 	--- default: core.node_punch
