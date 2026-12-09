@@ -74,7 +74,7 @@ function core.register_on_newplayer(callback) end
 --- * `damage`: Number that represents the damage calculated by the engine
 --- * should return `true` to prevent the default damage mechanism
 ---
---- @param callback fun(player:Player, hitter:Player, time_from_last_punch:number|nil, tool_capabilities, dir, damage)
+--- @param callback fun(player:Player, hitter:Player, time_from_last_punch:number|nil, tool_capabilities, dir, damage): boolean|nil
 function core.register_on_punchplayer(callback) end
 
 --- * Called when a player is right-clicked
@@ -237,7 +237,7 @@ function core.register_on_chatcommand(callback) end
 --- * Newest functions are called first
 --- * If function returns `true`, remaining functions are not called
 ---
---- @param callback fun(player, formname, fields)
+--- @param callback fun(player, formname, fields): boolean|nil
 function core.register_on_player_receive_fields(callback) end
 
 --- * Called when `player` crafts something
