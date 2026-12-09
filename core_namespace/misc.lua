@@ -178,24 +178,32 @@ function core.encode_base64(string) end
 ---
 function core.decode_base64(string) end
 
---- Returns boolean
---- * Returning `true` restricts the player `name` from modifying (i.e. digging,
----    placing) the node at position `pos`.
---- * `name` will be `""` for non-players or unknown players.
---- * This function should be overridden by protection mods. It is highly
+--- Checks whether a node at `pos` is protected from modification by `name`.
+---
+--- * Built-in default implementation always returns `false` (unprotected).
+--- * Returning `true` restricts `name` from modifying (e.g. digging, placing) the node at `pos`.
+--- * `name` is `""` for non-players or unknown players.
+--- * This function is meant to be overridden by protection mods. It is highly
 ---   recommended to grant access to players with the `protection_bypass` privilege.
---- * Cache and call the old version of this function if the position is
----   not protected by the mod. This will allow using multiple protection mods.
+--- * Cache and call the previous version of this function if the position is
+---   not protected by your mod, so multiple protection mods can coexist.
 --- * Example:
+--- ```lua
+--- local old_is_protected = core.is_protected
+--- function core.is_protected(pos, name)
+---     if mymod:position_protected_from(pos, name) then
+---         return true
+---     end
+---     return old_is_protected(pos, name)
+--- end
+--- ```
 ---
----       local old_is_protected = core.is_protected
----       function core.is_protected(pos, name)
----           if mymod:position_protected_from(pos, name) then
----               return true
----           end
----           return old_is_protected(pos, name)
----       end
+--- @see core.is_area_protected
+--- @see core.record_protection_violation
 ---
+--- @param pos  MapPosition node position on the map to check.
+--- @param name string      player name (or `""` for non-players).
+--- @return boolean
 function core.is_protected(pos, name) end
 
 --- * This function calls functions registered with
