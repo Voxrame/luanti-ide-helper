@@ -338,4 +338,4 @@ function ObjectRef:set_nametag_attributes(attributes) end
 ---
 --- Thus you can use the GUID to identify an object in a particular world online and offline.
 --- @return string
-function ObjectRef:get_guid()
+function ObjectRef:get_guid() end
