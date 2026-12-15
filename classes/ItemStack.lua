@@ -19,10 +19,14 @@ ItemStack = {}
 --- @return ItemStack
 function ItemStack:add_item(item) end
 
---- Increases wear by amount if the item is a tool, otherwise does nothing.
+--- Increases wear by `amount` if the item is a tool, otherwise does nothing.
 --- Wear is only added if the item is a tool. Adding wear might destroy the item.
---- @param amount number Valid amount range is [0,65536]
---- @return boolean Returns true if the item is (or was) a tool.
+---  - Negative `amount` decreases wear (repairs the tool, clamped at `0`).
+---  - If resulting wear exceeds `65535`, the tool breaks (making the stack empty).
+---
+--- @param amount integer # Wear delta to add (recommended range: `0..65536`, negative values repair).
+---
+--- @return boolean # Returns `true` if the item is (or was) a tool.
 function ItemStack:add_wear(amount) end
 
 --- Increases wear so that the tool breaks after `max_uses` uses (`65536 / max_uses`).
@@ -42,8 +46,14 @@ function ItemStack:clear() end
 --- @return integer
 function ItemStack:get_count() end
 
---- Returns true/false (success), clears item on failure
---- @param count number count > 0 && count <= 65535  -- or clears
+--- Sets the number of items on the stack.
+---  - If `0 < count <= 65535` and the stack is not empty, sets the count and returns `true`.
+---  - Otherwise clears the stack and returns `false`.
+---
+--- @overload fun(count: 0): false
+---
+--- @param count integer # Valid range: `1..65535` (values outside clear the stack).
+---
 --- @return boolean
 function ItemStack:set_count(count) end
 
@@ -105,7 +115,12 @@ function ItemStack:set_metadata(metadata) end
 --- @return string
 function ItemStack:get_name() end
 
---- Returns true/false (success), clears item on failure
+--- Sets the item name of the stack.
+---  - If `item_name` is `""`, clears the stack and returns `false`.
+---  - Otherwise sets the name (if the stack was empty, sets `count` to `1`) and returns `true`.
+---
+--- @overload fun(item_name: ""): false
+---
 --- @param item_name string
 --- @return boolean
 function ItemStack:set_name(item_name) end
@@ -122,8 +137,13 @@ function ItemStack:get_tool_capabilities() end
 --- @return number
 function ItemStack:get_wear() end
 
---- Returns true/false (success), clears item on failure
---- @param wear number wear <= 65535, otherwise clears
+--- Sets the wear value of the stack (`0` = no wear, `65535` = max wear).
+--- - If `0 <= wear <= 65535` and the stack is not empty, sets the wear and returns `true`.
+--- - If `wear > 65535`, clears the stack and returns `false`.
+--- - Works on any item (not only tools).
+--- - Note: passing negative values is undocumented (as for 0.4.x-5.18 currently wraps around as `uint16_t`, e.g. `-10` becomes `65526`).
+---
+--- @param wear integer # Valid range: `0..65535`.
 --- @return boolean
 function ItemStack:set_wear(wear) end
 
