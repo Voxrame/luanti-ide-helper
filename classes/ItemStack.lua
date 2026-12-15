@@ -94,6 +94,12 @@ function ItemStack:get_meta() end
 --- @deprecated
 function ItemStack:get_metadata() end
 
+--- Sets the legacy metadata string (for compatibility reasons, equal to `get_meta():set_string("", metadata)`).
+--- @deprecated Use `ItemStack:get_meta():set_string(...)` instead.
+--- @param metadata string
+--- @return boolean # Always returns `true`.
+function ItemStack:set_metadata(metadata) end
+
 --- Returns item name (e.g. "default:stone")
 --- @return ItemStackString
 function ItemStack:get_name() end
@@ -119,6 +125,12 @@ function ItemStack:get_wear() end
 --- @param wear number wear <= 65535, otherwise clears
 --- @return boolean
 function ItemStack:set_wear(wear) end
+
+--- Returns true if this stack is identical to `other`.
+--- Note: returns `false` if `other` is not an `ItemStack` (e.g. itemstring, or table, or nil).
+--- @param other ItemStack?
+--- @return boolean
+function ItemStack:equals(other) end
 
 --- Return true if stack is empty
 --- @return boolean
