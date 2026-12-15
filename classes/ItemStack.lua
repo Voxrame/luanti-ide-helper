@@ -13,9 +13,10 @@ ItemStack = {}
 
 --- @alias ItemStackString string
 
---- Put some item or stack onto this stack, returns leftover ItemStack
+--- Put some item or stack onto this stack.
+--- Returns new instance of leftover `ItemStack`, which may be empty if all items were added.
 --- @param item ItemStack|ItemStackString|ItemStackTable
---- @return self
+--- @return ItemStack
 function ItemStack:add_item(item) end
 
 --- Increases wear by amount if the item is a tool, otherwise does nothing.
@@ -100,8 +101,8 @@ function ItemStack:get_metadata() end
 --- @return boolean # Always returns `true`.
 function ItemStack:set_metadata(metadata) end
 
---- Returns item name (e.g. "default:stone")
---- @return ItemStackString
+--- Returns item name (e.g. "default:stone") or `""` if stack is empty.
+--- @return string
 function ItemStack:get_name() end
 
 --- Returns true/false (success), clears item on failure
