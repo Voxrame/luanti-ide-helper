@@ -7,9 +7,14 @@ ItemStack = {}
 
 --- @class ItemStackTable: table
 --- @field name      string
---- @field count?    number
---- @field wear?     number
+--- @field count?    integer
+--- @field wear?     integer
 --- @field metadata? string
+
+--- @class ItemStackTableFull: ItemStackTable
+--- @field count    integer
+--- @field wear     integer
+--- @field metadata string
 
 --- @alias ItemStackString string
 
@@ -39,7 +44,7 @@ function ItemStack:add_wear(amount) end
 function ItemStack:add_wear_by_uses(max_uses) end
 
 --- Removes all items from the stack, making it empty
---- @return boolean it seams that it always return `true`
+--- @return true # always return `true`
 function ItemStack:clear() end
 
 --- Returns number of items on the stack
@@ -95,7 +100,7 @@ function ItemStack:get_description() end
 function ItemStack:get_short_description() end
 
 --- Returns get_stack_max() - get_count()
---- @return number
+--- @return integer
 function ItemStack:get_free_space() end
 
 --- @return ItemStackMetaRef
@@ -126,7 +131,7 @@ function ItemStack:get_name() end
 function ItemStack:set_name(item_name) end
 
 --- Returns the maximum size of the stack (depends on the item)
---- @return number
+--- @return integer
 function ItemStack:get_stack_max() end
 
 --- Returns the digging properties of the item, or those of the hand if none are defined for this item type
@@ -134,7 +139,7 @@ function ItemStack:get_stack_max() end
 function ItemStack:get_tool_capabilities() end
 
 --- Returns tool wear (0-65535), 0 for non-tools
---- @return number
+--- @return integer
 function ItemStack:get_wear() end
 
 --- Sets the wear value of the stack (`0` = no wear, `65535` = max wear).
@@ -177,17 +182,17 @@ function ItemStack:is_known() end
 function ItemStack:item_fits(item) end
 
 --- Copy (don't remove) up to n items from this stack.
---- @param count? number @[optional] count of items to peek. Default: `1`
+--- @param count? integer @[optional] count of items to peek. Default: `1`
 --- @return ItemStack @copied ItemStack
 function ItemStack:peek_item(count) end
 
---- Replace the contents of this stack (item can also be an itemstring or table)
+--- Replace the contents of this stack (`item` can also be an itemstring or table).
 --- @param item ItemStack|ItemStackString|ItemStackTable
---- @return boolean seams always `true`
+--- @return true # returns always `true`
 function ItemStack:replace(item) end
 
 --- Take (and remove) up to n items from this stack; returns taken ItemStack; if n is omitted, n=1 is used
---- @param count? number
+--- @param count? integer
 --- @return ItemStack
 function ItemStack:take_item(count) end
 
@@ -195,6 +200,6 @@ function ItemStack:take_item(count) end
 --- @return string
 function ItemStack:to_string() end
 
---- Returns the stack in Lua table form or `nil` if empty.
---- @return ItemStackTable|nil
+--- Returns the stack in Lua table form, or `nil` if empty.
+--- @return ItemStackTableFull?
 function ItemStack:to_table() end
