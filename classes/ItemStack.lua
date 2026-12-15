@@ -24,6 +24,15 @@ function ItemStack:add_item(item) end
 --- @return boolean Returns true if the item is (or was) a tool.
 function ItemStack:add_wear(amount) end
 
+--- Increases wear so that the tool breaks after `max_uses` uses (`65536 / max_uses`).
+---
+--- - Does nothing if the item is not a tool or `max_uses <= 0`.
+--- - Adding wear might destroy the item (making the stack empty).
+---
+--- @param max_uses integer # Maximum number of uses.
+--- @return boolean # Returns `true` if the item is (or was) a tool.
+function ItemStack:add_wear_by_uses(max_uses) end
+
 --- Removes all items from the stack, making it empty
 --- @return boolean it seams that it always return `true`
 function ItemStack:clear() end
@@ -39,6 +48,40 @@ function ItemStack:set_count(count) end
 
 --- @return ItemDefinition returns the item definition table
 function ItemStack:get_definition() end
+
+--- Returns the description of the item (either from itemstack metadata `"description"`,
+--- or from `ItemDefinition.description`, or the item name if neither is set).
+---
+--- The engine uses this when showing item descriptions in tooltips.
+--- Fields for finding the description, in order:
+---  - `description` in item metadata (See Item Metadata.)
+---  - `description` in item definition
+---  - item name
+---
+--- Returns
+---  - `""` if the stack is empty.
+---  - `"Unknown Item"` (translated) if the item is not registered.
+--- @return string
+function ItemStack:get_description() end
+
+--- Returns the short description of the item (either from itemstack metadata `"short_description"`,
+--- or from `ItemDefinition.short_description`, or the first line of `get_description()`).
+---
+--- Unlike the description, this does not include new lines.
+---
+--- Fields for finding the short description, in order:
+---  - `short_description` in item metadata (See Item Metadata.)
+---  - `short_description` in item definition
+---  - first line of the description (From item meta or def, see `get_description().)
+---  - item name
+---
+--- @see ItemStack.get_description
+---
+--- Returns
+---  - `""` if the stack is empty.
+---  - `"Unknown Item"` (translated) if the item is not registered.
+--- @return string
+function ItemStack:get_short_description() end
 
 --- Returns get_stack_max() - get_count()
 --- @return number
