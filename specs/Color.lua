@@ -11,6 +11,12 @@
 --- @alias ColorString string
 
 
+--- @class ColorTable
+--- @field r  integer # Red   component (0..255)
+--- @field g  integer # Green component (0..255)
+--- @field b  integer # Blue  component (0..255)
+--- @field a? integer # Alpha component (0..255, defaults to 255)
+
 
 --- A ColorSpec specifies a 32-bit color. It can be written in any of the following forms:
 ---  * table form: Each element ranging from 0..255 (a, if absent, defaults to 255):
@@ -19,4 +25,4 @@
 ---      `colorspec = 0xFF00FF00`
 ---  * string form: A ColorString (defined above):
 ---      `colorspec = "green"`
---- @alias ColorSpec {r:number, g:number, b:number, a:number}|ColorString|number
+--- @alias ColorSpec ColorTable|ColorString|integer
