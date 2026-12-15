@@ -81,61 +81,13 @@ local ItemDefinition = {
     --- @type number?
     light_source = 0,
 
-    --- See "Tool Capabilities" section for an example including explanation
-    --- @type table<string,any>?
-    tool_capabilities = {
-        --- Time between two uses of the tool (in seconds).
-        --- For example, a value of 0.5 means the tool can be used twice per second.
-        --- @type number?
-        full_punch_interval = 1.0,
-        --- Maximum level of items that can be dropped using this tool.
-        --- For example, if max_drop_level = 1, items with level 2 or 3
-        --- will not be dropped when the node is dug with this tool.
-        --- @type number?
-        max_drop_level = 0,
-        --- Capabilities of the tool against each group of nodes.
-        --- Each group has the following fields:
-        --- - `times`: table of times it takes to dig nodes of the group
-        ---   for each level. The index is the level, the value is the time
-        ---   in seconds. Level 1 is the lowest level.
-        --- - `uses`: number of uses the tool has against nodes of the group.
-        ---   When this number is exhausted, the tool breaks. 0 means infinite
-        ---   uses.
-        --- - `maxlevel`: maximum level of nodes in the group that this tool
-        ---   can dig. For example, if maxlevel = 2, nodes of level 3 in
-        ---   this group cannot be dug with this tool.
-        --- For example:
-        --- `choppy = {times = {2.50, 1.40, 1.00}, uses = 20, maxlevel = 2}`,
-        --- @type table<string,table<string,any>>
-        groupcaps = {
-            --- For example:
-            choppy = {times = {2.50, 1.40, 1.00}, uses = 20, maxlevel = 2},
-        },
-        --- Damage dealt to players and entities when using the tool to punch
-        --- them. The damage is specified in the same way as for entities,
-        --- i.e. a table with damage groups as keys and damage values as values.
-        --- Damage values must be between -32768 and 32767 (2^15)
-        --- Negative values heal the entity instead of damaging it.
-        --- If a damage group is not specified, the tool does no damage to that
-        --- group.
-        --- For example, to deal 7 damage to the "fleshy" group:
-        --- `damage_groups = {fleshy = 7}`, or for 3 damage to "fleshy"
-        --- and 1 damage to "crumbly":
-        --- `damage_groups = {fleshy = 3, crumbly = 1}`
-        --- If the tool should do no damage, use an empty table:
-        --- `damage_groups = {}`
-        --- @type table<string,number>
-        damage_groups = {groupname = 7},
-
-        --- Amount of uses this tool has for attacking players and entities
-        --- by punching them (0 = infinite uses).
-        --- For compatibility, this is automatically set from the first
-        --- suitable groupcap using the formula "uses * 3^(maxlevel - 1)".
-        --- It is recommend to set this explicitly instead of relying on the
-        --- fallback behavior.
-        --- @type number?
-        punch_attack_uses = nil,
-    },
+    --- See ["Tool Capabilities"](https://api.luanti.org/tool-capabilities/) section for an example including explanation.
+	---
+	--- @see ToolCapabilities
+	--- @see ToolGroupCapabilities
+	---
+    --- @type ToolCapabilities|table<string,any>?
+    tool_capabilities = nil,
 
 	--- Wear bar color configuration for tools (or items with wear).
 	--- Can be a single `ColorSpec` or a `WearBarParamsInput` table.
@@ -149,7 +101,7 @@ local ItemDefinition = {
     ---     }
 	--- }
 	--- ```
-	--- @see ItemStack:get_wear_bar_params
+	--- @see ItemStack.get_wear_bar_params
 	--- @type WearBarParamsInput|ColorSpec|nil
 	wear_color = nil,
 

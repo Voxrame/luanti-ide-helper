@@ -115,7 +115,7 @@ function ItemStack:set_name(item_name) end
 function ItemStack:get_stack_max() end
 
 --- Returns the digging properties of the item, or those of the hand if none are defined for this item type
---- @return table
+--- @return ToolCapabilities
 function ItemStack:get_tool_capabilities() end
 
 --- Returns tool wear (0-65535), 0 for non-tools
