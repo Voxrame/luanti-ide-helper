@@ -127,6 +127,16 @@ function ItemStack:get_wear() end
 --- @return boolean
 function ItemStack:set_wear(wear) end
 
+--- Returns the wear bar parameters of the item
+---   (from stack metadata `wear_color`, falling back to `ItemDefinition.wear_color`),
+---   or `nil` if none are defined.
+---
+--- @see WearBarParams
+--- @see ItemDefinition.wear_color
+---
+--- @return WearBarParams?
+function ItemStack:get_wear_bar_params() end
+
 --- Returns true if this stack is identical to `other`.
 --- Note: returns `false` if `other` is not an `ItemStack` (e.g. itemstring, or table, or nil).
 --- @param other ItemStack?

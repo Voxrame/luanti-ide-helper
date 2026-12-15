@@ -137,6 +137,22 @@ local ItemDefinition = {
         punch_attack_uses = nil,
     },
 
+	--- Wear bar color configuration for tools (or items with wear).
+	--- Can be a single `ColorSpec` or a `WearBarParamsInput` table.
+	--- ```lua
+	--- wear_color = {
+	---     blend = "linear",
+    ---     color_stops = {
+    ---         [0.0] = "#ff0000",
+    ---         [0.5] = "#ffff00",
+    ---         [1.0] = "#00ff00",
+    ---     }
+	--- }
+	--- ```
+	--- @see ItemStack:get_wear_bar_params
+	--- @type WearBarParamsInput|ColorSpec|nil
+	wear_color = nil,
+
     --- If nil and item is node, prediction is made automatically.
     --- If nil and item is not a node, no prediction is made.
     --- If "" and item is anything, no prediction is made.
