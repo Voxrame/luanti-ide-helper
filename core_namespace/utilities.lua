@@ -354,3 +354,9 @@ function core.colorspec_to_bytes(colorspec) end
 --- @param colorspec ColorSpec The ColorSpec to convert.
 --- @return {r:number, g:number, b:number, a:number}?
 function core.colorspec_to_table(colorspec) end
+
+--- Percent-encodes a URI component, leaving letters, digits and `-._~` unchanged.
+--- For example, `core.urlencode('a b+c')` returns `'a%20b%2Bc'`.
+--- @param str string
+--- @return string
+function core.urlencode(str) end
